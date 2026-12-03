@@ -5,8 +5,14 @@ import { formatDateDisplay, formatDateTime, formatSom, isPremiumUntil } from "..
 const adminLink = ADMIN_USERNAME ? `@${ADMIN_USERNAME}` : "admin";
 
 function frequencyLabel(freq: number, lang: number): string {
-    if (freq === 20) return lang === 2 ? "har 3 daqiqada" : "ҳар 3 дақиқада";
-    return lang === 2 ? `soatiga ${freq} marta` : `соатига ${freq} марта`;
+    const labels: Record<number, { 2: string; 1: string }> = {
+        20: { 2: "har 3 daqiqada", 1: "ҳар 3 дақиқада" },
+        6: { 2: "har 10 daqiqada", 1: "ҳар 10 дақиқада" },
+        3: { 2: "har 20 daqiqada", 1: "ҳар 20 дақиқада" },
+        1: { 2: "har soatda", 1: "ҳар соатда" },
+    };
+    const label = labels[freq] || labels[6];
+    return lang === 2 ? label[2] : label[1];
 }
 
 export const BTN = {
