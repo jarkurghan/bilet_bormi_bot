@@ -33,7 +33,7 @@ bot.callbackQuery(/^prem_req_ok$/, registerPremiumRequestConfirmCallback);
 bot.callbackQuery(/^prem_(ok|no)_\d+$/, registerAdminPremiumCallback);
 bot.callbackQuery(/^settings$/, registerSettingsCallback);
 bot.callbackQuery(/^freq$/, registerFrequencyMenuCallback);
-bot.callbackQuery(/^freq_(1|3|6)$/, registerFrequencySelectCallback);
+bot.callbackQuery(/^freq_(1|3|6|20)$/, registerFrequencySelectCallback);
 bot.callbackQuery(/^routes$/, registerRoutesCallback);
 bot.callbackQuery(/^rt_add$/, registerAddRouteCallback);
 bot.callbackQuery(/^rt_tr_(train|bus)$/, registerTransportCallback);

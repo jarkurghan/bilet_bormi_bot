@@ -49,6 +49,8 @@ export function settingsKeyboard(lang: number, isPremium: boolean) {
 
 export function frequencyKeyboard(lang: number) {
     const keyboard = new InlineKeyboard()
+        .text(lang === 2 ? "Har 3 daqiqada" : "Ҳар 3 дақиқада", "freq_20")
+        .row()
         .text(lang === 2 ? "Soatiga 6 marta" : "Соатига 6 марта", "freq_6")
         .row()
         .text(lang === 2 ? "Soatiga 3 marta" : "Соатига 3 марта", "freq_3")

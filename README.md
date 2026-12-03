@@ -7,8 +7,8 @@ Bot foydalanuvchilarga tanlangan sana va yo'nalish bo'yicha poyezd hamda avtobus
 - **Ikki tilli interfeys:** o'zbek lotin va o'zbek kirill.
 - **Premium:** private chat (39 000 so'm / oy) va guruh (99 000 so'm / oy). To'lov admin bilan shaxsiy chatda, bot aralashmaydi. Admin so'rovni tasdiqlaydi yoki rad etadi.
 - **Yo'nalishlar:** poyezd yoki avtobus, sana, chiqish va borish manzili.
-- **Tekshiruv:** har 10 daqiqada (`:00`, `:10`, ...) API dan ma'lumot olinadi va `updated_at` bilan saqlanadi.
-- **Notification:** soatiga 6 / 3 / 1 marta. Faqat shu siklda API muvaffaqiyatli olingan ma'lumot yuboriladi.
+- **Tekshiruv:** scheduler har daqiqada ishga tushadi. API dan ma'lumot faqat shu daqiqada xabar olishi kerak bo'lgan yo'nalishlar uchun olinadi va `updated_at` bilan saqlanadi.
+- **Notification:** har 3 daqiqa, yoki soatiga 6 / 3 / 1 marta. Default — har 10 daqiqa (soatiga 6 marta). Faqat shu siklda API muvaffaqiyatli olingan ma'lumot yuboriladi.
 - **Notification:** yangi foydalanuvchi va yangi guruh haqida adminga xabar (UTM ham).
 - **Log:** xatoliklar log chatga yuboriladi.
 
@@ -61,7 +61,7 @@ https://api.telegram.org/bot<BOT_TOKEN>/setWebhook?url=<HOST>/bot
 
 ### Scheduler (cron)
 
-Har 10 daqiqada, Toshkent vaqti bilan `:00`, `:10`, `:20` da:
+Har daqiqada. Kimga xabar ketishi `frequency` bo'yicha hal qilinadi: har 3 daqiqa (`:00`, `:03`, `:06`, ...), default har 10 daqiqa (`:00`, `:10`, ...), soatiga 3 marta (`:00`, `:20`, `:40`) yoki soatiga 1 marta (`:00`).
 
 ```bash
 bun run scheduler
@@ -70,7 +70,7 @@ bun run scheduler
 Masalan crontab:
 
 ```cron
-0,10,20,30,40,50 * * * * cd /path/to/bilet_bormi_bot && /usr/local/bin/bun run scheduler
+* * * * * cd /path/to/bilet_bormi_bot && /usr/local/bin/bun run scheduler
 ```
 
 ### Manzillar

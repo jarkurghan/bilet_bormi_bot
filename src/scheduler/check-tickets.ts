@@ -93,8 +93,13 @@ async function main() {
         .innerJoin(chats, eq(routes.chat_id, chats.id))
         .where(and(eq(routes.is_active, true), eq(chats.status, "active")));
 
+    const due = rows.filter((row) => {
+        const chat = row.chat as ChatRow;
+        return isPremiumUntil(chat.premium_until) && shouldNotify(chat.frequency || 6, parts.minute);
+    });
+
     const unique = new Map<string, RouteRow>();
-    for (const row of rows) {
+    for (const row of due) {
         const key = snapshotKey(row.route.transport, row.route.travel_date, row.route.from_code, row.route.to_code);
         if (!unique.has(key)) unique.set(key, row.route);
     }
@@ -119,10 +124,8 @@ async function main() {
     }
 
     let sent = 0;
-    for (const row of rows) {
+    for (const row of due) {
         const chat = row.chat as ChatRow;
-        if (!isPremiumUntil(chat.premium_until)) continue;
-        if (!shouldNotify(chat.frequency || 6, parts.minute)) continue;
 
         const key = snapshotKey(row.route.transport, row.route.travel_date, row.route.from_code, row.route.to_code);
         if (!okKeys.has(key)) continue;

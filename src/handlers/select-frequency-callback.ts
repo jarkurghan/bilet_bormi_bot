@@ -26,7 +26,7 @@ export async function registerFrequencySelectCallback(ctx: CTX) {
         if (!(await requirePremium(ctx, flow))) return;
         const raw = ctx.callbackQuery?.data || "";
         const frequency = Number(raw.split("_")[1]);
-        if (![1, 3, 6].includes(frequency)) return;
+        if (![1, 3, 6, 20].includes(frequency)) return;
 
         await saveChat(ctx, { frequency });
         const updated = await loadFlow(ctx);

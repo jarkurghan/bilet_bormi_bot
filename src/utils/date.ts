@@ -72,6 +72,7 @@ export function expandDate(compact: string): string {
 }
 
 export function shouldNotify(frequency: number, minute: number): boolean {
+    if (frequency === 20) return minute % 3 === 0;
     if (frequency === 6) return minute % 10 === 0;
     if (frequency === 3) return minute === 0 || minute === 20 || minute === 40;
     if (frequency === 1) return minute === 0;

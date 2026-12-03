@@ -4,6 +4,11 @@ import { formatDateDisplay, formatDateTime, formatSom, isPremiumUntil } from "..
 
 const adminLink = ADMIN_USERNAME ? `@${ADMIN_USERNAME}` : "admin";
 
+function frequencyLabel(freq: number, lang: number): string {
+    if (freq === 20) return lang === 2 ? "har 3 daqiqada" : "ҳар 3 дақиқада";
+    return lang === 2 ? `soatiga ${freq} marta` : `соатига ${freq} марта`;
+}
+
 export const BTN = {
     ROUTES: { 2: "🎫 Yo'nalishlar", 1: "🎫 Йўналишлар" },
     ADD_ROUTE: { 2: "➕ Yo'nalish qo'shish", 1: "➕ Йўналиш қўшиш" },
@@ -76,14 +81,14 @@ export const MESSAGES = {
             return (
                 `🎫 <b>Bilet bormi</b>\n\n` +
                 `Premium: ${isPremiumUntil(chat.premium_until) ? `faol, ${until} gacha` : "yo'q"}\n` +
-                `Xabarlar: soatiga ${freq} marta\n\n` +
+                `Xabarlar: ${frequencyLabel(freq, lang)}\n\n` +
                 `Yo'nalish qo'shing — tanlangan sanada poyezd yoki avtobus chiptalarini tekshiramiz.`
             );
         }
         return (
             `🎫 <b>Билет борми</b>\n\n` +
             `Премиум: ${isPremiumUntil(chat.premium_until) ? `фаол, ${until} гача` : "йўқ"}\n` +
-            `Хабарлар: соатига ${freq} марта\n\n` +
+            `Хабарлар: ${frequencyLabel(freq, lang)}\n\n` +
             `Йўналиш қўшинг — танланган санада поезд ёки автобус чипталарини текширамиз.`
         );
     },
@@ -91,13 +96,13 @@ export const MESSAGES = {
         const lang = chat.language === 2 ? 2 : 1;
         const freq = chat.frequency || 6;
         if (lang === 2) {
-            return `Hozirgi sozlamalar:\n\nTil: 🇺🇿 Oʻzbekcha (lotin)\nXabar chastotasi: soatiga ${freq} marta`;
+            return `Hozirgi sozlamalar:\n\nTil: 🇺🇿 Oʻzbekcha (lotin)\nXabar chastotasi: ${frequencyLabel(freq, lang)}`;
         }
-        return `Ҳозирги созламалар:\n\nТил: 🇺🇿 Ўзбекча (кирилл)\nХабар частотаси: соатига ${freq} марта`;
+        return `Ҳозирги созламалар:\n\nТил: 🇺🇿 Ўзбекча (кирилл)\nХабар частотаси: ${frequencyLabel(freq, lang)}`;
     },
     SELECT_FREQ: {
-        2: "Soatiga necha marta xabar yuborilsin?\nEski ma'lumot yuborilmaydi — faqat API dan yangi olingan natija.",
-        1: "Соатига неча марта хабар юборилсин?\nЭски маълумот юборилмайди — фақат API дан янги олинган натижа.",
+        2: "Xabar qanchalik tez-tez yuborilsin?\nEski ma'lumot yuborilmaydi — faqat API dan yangi olingan natija.",
+        1: "Хабар қанчалик тез-тез юборилсин?\nЭски маълумот юборилмайди — фақат API дан янги олинган натижа.",
     },
     FREQ_SET: {
         2: "Xabar chastotasi saqlandi.",
@@ -146,8 +151,8 @@ export const MESSAGES = {
         return `Йўналишни тасдиқланг:\n\n${t}\n📅 ${d}\n${opts.from} → ${opts.to}`;
     },
     ROUTE_ADDED: {
-        2: "Yo'nalish qo'shildi. Har 10 daqiqada tekshiramiz va sozlamadagi chastota bo'yicha xabar yuboramiz.",
-        1: "Йўналиш қўшилди. Ҳар 10 дақиқада текширамиз ва созламадаги частота бўйича хабар юборамиз.",
+        2: "Yo'nalish qo'shildi. Sozlamadagi chastota bo'yicha tekshiramiz va xabar yuboramiz.",
+        1: "Йўналиш қўшилди. Созламадаги частота бўйича текширамиз ва хабар юборамиз.",
     },
     ROUTE_EXISTS: {
         2: "Bu yo'nalish allaqachon qo'shilgan.",
