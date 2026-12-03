@@ -127,7 +127,7 @@ async function main() {
         const key = snapshotKey(row.route.transport, row.route.travel_date, row.route.from_code, row.route.to_code);
         if (!okKeys.has(key)) continue;
         const fresh = payloads.get(key);
-        if (!fresh) continue;
+        if (!fresh || !fresh.hasTickets) continue;
 
         const text = formatTicketMessage({
             chat,
